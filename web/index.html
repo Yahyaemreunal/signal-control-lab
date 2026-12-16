@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Signal &amp; Control Lab — PID &amp; FFT Laboratuvarı</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">RK4 KONTROL SİMÜLATÖRÜ + COOLEY-TUKEY RADIX-2 FFT</div>
+        <h1>🎛️ Signal &amp; Control Lab</h1>
+      </div>
+      <div class="tab-bar">
+        <button class="tab-btn active" data-tab="pid">🎯 PID Basamak Tepkisi</button>
+        <button class="tab-btn" data-tab="fft">📊 FFT Spektrum &amp; THD</button>
+      </div>
+    </header>
+
+    <!-- PID -->
+    <section id="tab-pid" class="grid active">
+      <article class="card">
+        <h2>PID &amp; Sistem Parametreleri</h2>
+        <div class="form-grid">
+          <label>Kp (Oransal)<input id="pid-kp" type="number" step="0.1" value="3.2" /></label>
+          <label>Ki (İntegral)<input id="pid-ki" type="number" step="0.1" value="2.0" /></label>
+          <label>Kd (Türev)<input id="pid-kd" type="number" step="0.05" value="0.45" /></label>
+          <label>Referans (Setpoint)<input id="pid-sp" type="number" step="0.1" value="1.0" /></label>
+          <label>Sistem Tipi
+            <select id="pid-plant">
+              <option value="second_order" selected>2. Derece (ωn, ζ)</option>
+              <option value="first_order">1. Derece (K, τ)</option>
+            </select>
+          </label>
+          <label>ωn (rad/s) veya τ (sn)<input id="pid-param" type="number" step="0.1" value="2.2" /></label>
+          <label>Sönüm Oranı ζ<input id="pid-zeta" type="number" step="0.05" value="0.35" /></label>
+          <label>Süre (sn)<input id="pid-dur" type="number" step="1" value="8" /></label>
+        </div>
+        <button id="btn-run-pid" class="btn primary full-w">Simülasyonu Çalıştır</button>
+        <div class="metrics" id="pid-metrics"></div>
+      </article>
+
+      <article class="card wide">
+        <h2>Basamak Tepkisi y(t) ve Kontrol Sinyali u(t)</h2>
+        <canvas id="pid-canvas" width="760" height="360"></canvas>
+      </article>
+    </section>
+
+    <!-- FFT -->
+    <section id="tab-fft" class="grid">
+      <article class="card">
+        <h2>Çok Tonlu Sinyal &amp; FFT Ayarları</h2>
+        <div class="form-grid">
+          <label>Örnekleme fs (Hz)<input id="fft-fs" type="number" step="50" value="1000" /></label>
+          <label>Pencereleme
+            <select id="fft-win">
+              <option value="hann" selected>Hann</option>
+              <option value="hamming">Hamming</option>
+              <option value="rect">Dikdörtgen (Rect)</option>
+            </select>
+          </label>
+          <label>1. Ton f1 (Hz)<input id="fft-f1" type="number" step="5" value="50" /></label>
+          <label>1. Ton Genlik<input id="fft-a1" type="number" step="0.1" value="1.0" /></label>
+          <label>2. Ton / Harmonik f2 (Hz)<input id="fft-f2" type="number" step="5" value="150" /></label>
+          <label>2. Ton Genlik<input id="fft-a2" type="number" step="0.1" value="0.3" /></label>
+          <label>Gürültü RMS<input id="fft-noise" type="number" step="0.01" value="0.03" /></label>
+        </div>
+        <button id="btn-run-fft" class="btn primary full-w">FFT Spektrumunu Hesapla</button>
+        <div class="metrics" id="fft-metrics"></div>
+      </article>
+
+      <article class="card wide">
+        <h2>Zaman Domeni &amp; Tek Taraflı Frekans Spektrumu</h2>
+        <canvas id="fft-time-canvas" width="760" height="150"></canvas>
+        <canvas id="fft-freq-canvas" width="760" height="210" style="margin-top:10px"></canvas>
+      </article>
+    </section>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
